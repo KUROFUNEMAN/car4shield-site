@@ -20,7 +20,7 @@
    ───────────────────────────────────────────── */
 window.C4S = {
   instagram: 'https://www.instagram.com/car4shield.fukuoka/',
-  youtube: 'https://www.youtube.com/@classicsfukuoka4058',
+  youtube: 'https://www.youtube.com/@car4shield.fukuoka',
   heroVideo: '/files/hero_c4s.mp4',          /* 正式な動画が届いたら、この1行を替える */
   heroPoster: '/img/hero_c4s_poster.jpg',    /* 読み込み中・動きを減らす設定の時に出す写真 */
   heroVideoSp: ''     /* 例：'/files/hero-sp.mp4'（無ければ空のまま。スマホも heroVideo を使う） */
