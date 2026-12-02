@@ -1067,3 +1067,132 @@ table.wk-tb th{width:44%;font-family:var(--serif-jp);font-weight:500;letter-spac
   .hx-hero.has-video .hx-crest{display:none}  /* スマホは上のヘッダーのロゴだけ（2つ並べない） */
 }
 @media (prefers-reduced-motion:reduce){.hx-hero.has-video .hx-video{transition:none}}
+
+/* ④ 料金（2026-12 新しい価格表：種類のタブ × サイズ S〜LL × 施工箇所） */
+.pkinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,60px);border:1px solid var(--hair-dark)}
+.pkinds button{background:none;border:0;border-left:1px solid var(--hair-dark);padding:16px 6px 13px;cursor:pointer;text-align:center;color:inherit;transition:background .4s,color .4s}
+.pkinds button:first-child{border-left:0}
+.pkinds button b{display:block;font-family:var(--serif-jp);font-weight:600;font-size:clamp(15px,1.6vw,20px);letter-spacing:.06em;line-height:1.2}
+.pkinds button span{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--text-soft);margin-top:5px;font-family:var(--latin)}
+.pkinds button[aria-selected=true]{background:var(--ink);color:var(--on-dark)}
+.pkinds button[aria-selected=true] span{color:var(--on-dark-soft)}
+.psz{grid-template-columns:repeat(4,1fr);margin-top:12px}
+.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pcards .yen i{margin-left:4px}
+.pk-h{margin:34px 0 0;font-size:13px;letter-spacing:.14em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--hair-dark);padding-top:16px}
+.pk-h span{color:var(--text-soft);font-size:12px;letter-spacing:.06em}
+.pks{margin-top:10px}
+.pk+.pk{margin-top:28px}
+.pnew.js .pk+.pk{margin-top:0}
+table.pt-new{min-width:0;table-layout:fixed;font-size:15px}
+.pk-cap{margin:0;text-align:left;padding:14px 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.pk-cap b{font-family:var(--serif-jp);font-weight:600;font-size:17px;letter-spacing:.08em}
+.pk-cap span{font-family:var(--latin);font-size:12px;letter-spacing:.14em;color:var(--text-soft)}
+.pk-cap em{font-style:normal;font-size:12px;color:var(--text-soft);margin-left:auto}
+table.pt-new th:first-child{width:34%;font-weight:500}
+table.pt-new tbody th{font-size:14px;letter-spacing:.04em}
+table.pt-new thead th{text-align:right;font-variant-numeric:lining-nums;font-family:var(--latin);font-size:15px;letter-spacing:.08em}
+table.pt-new thead th:first-child{text-align:left;font-family:inherit;font-size:12px}
+table.pt-new td{font-family:var(--latin);font-weight:500;font-size:18px;font-variant-numeric:lining-nums tabular-nums;transition:background .4s,color .4s}
+.pnew[data-sel=S] .pt-new [data-s=S],.pnew[data-sel=M] .pt-new [data-s=M],.pnew[data-sel=L] .pt-new [data-s=L],.pnew[data-sel=LL] .pt-new [data-s=LL]{background:var(--ink);color:var(--on-dark);border-bottom-color:rgba(255,255,255,.14)}
+table.pt-new tbody tr:last-child th,table.pt-new tbody tr:first-child th{font-weight:700}
+.pnotes{margin:22px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.8;color:var(--text-soft)}
+.pnotes li{padding-left:1.2em;text-indent:-1.2em}
+.pnotes li::before{content:"※ "}
+@media (max-width:640px){
+  .pkinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pkinds button:nth-child(3){border-left:0}
+  .pkinds button:nth-child(n+3){border-top:1px solid var(--hair-dark)}
+  .pcards{grid-template-columns:1fr}
+  table.pt-new{font-size:13px}
+  table.pt-new th,table.pt-new td{padding:10px 6px}
+  table.pt-new th:first-child{width:38%;padding-left:2px}
+  table.pt-new tbody th{font-size:12.5px;letter-spacing:0}
+  table.pt-new td{font-size:15px}
+  .pk-cap em{margin-left:0;width:100%}
+}
+
+/* 料金：税込の額を大きく・税別を小さく（2026-12-02 税別の表） */
+.pcards .yen i{font-size:.3em;font-style:normal;letter-spacing:.1em;margin-left:6px}
+.pex{margin:8px 0 0;font-size:12.5px;letter-spacing:.08em;color:var(--text-soft)}
+table.pt-new td b{display:block;font-weight:500}
+table.pt-new td small{display:block;margin-top:3px;font-family:var(--sans,inherit);font-size:11px;letter-spacing:.02em;color:var(--text-soft);font-weight:400}
+.pnew[data-sel=S] .pt-new td[data-s=S] small,.pnew[data-sel=M] .pt-new td[data-s=M] small,.pnew[data-sel=L] .pt-new td[data-s=L] small,.pnew[data-sel=LL] .pt-new td[data-s=LL] small{color:var(--on-dark-soft)}
+table.pt-wk td small.pex{display:block;margin:2px 0 0;font-size:11px}
+@media (max-width:640px){
+  .pcards div{display:grid!important;grid-template-columns:auto 1fr;align-items:baseline}
+  .pcards .yen{grid-column:1/-1;text-align:right}
+  .pcards .pex{grid-column:1/-1;text-align:right;margin-top:4px}
+  table.pt-new thead tr,table.pt-new tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  table.pt-new thead th:first-child{display:none}
+  table.pt-new tbody th{grid-column:1/-1;width:auto!important;border-bottom:0;padding:14px 2px 2px;font-size:13px}
+  table.pt-new th,table.pt-new td{width:auto!important}
+  table.pt-new td{font-size:15px;padding:6px 6px 10px}
+  table.pt-new td small{font-size:10px}
+}
+/* ── 料金 2026-12-02 新構成：メイン4種（カーラッピング フル／PPF フルセット／カラーPPF フルセット／PPF フロントセット）＋部分施工の参考価格 ── */
+.pc4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.pc4 h4 span{display:block;font-size:.78em;letter-spacing:.14em;color:var(--text-soft);margin-top:4px}
+.pc4 .yen{font-size:clamp(26px,2.9vw,42px)}
+.pc4 .pex{margin:8px 0 0;font-size:12px;letter-spacing:.08em;color:var(--text-soft)}
+.pmain-t{margin-top:10px}
+table.pt-main{min-width:0;table-layout:fixed;width:100%}
+table.pt-main th,table.pt-main td{padding:14px 10px;vertical-align:middle}
+table.pt-main thead th{text-align:right;color:var(--text);font-size:12px;letter-spacing:.06em;line-height:1.35;vertical-align:bottom}
+table.pt-main thead th b{display:block;font-family:var(--serif-jp);font-weight:600;font-size:15px;letter-spacing:.06em}
+table.pt-main thead th span{display:block;font-size:11.5px;color:var(--text-soft);letter-spacing:.1em}
+table.pt-main thead th:first-child{width:19%;text-align:left;vertical-align:bottom;color:var(--text-soft)}
+table.pt-main tbody th{text-align:left;font-weight:400}
+table.pt-main tbody th b{display:block;font-family:var(--latin);font-weight:500;font-size:26px;line-height:1}
+table.pt-main tbody th span{display:block;font-size:11px;letter-spacing:.02em;color:var(--text-soft);margin-top:5px;white-space:nowrap}
+table.pt-main td b{display:block;font-family:var(--latin);font-weight:500;font-size:22px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+table.pt-main td small{display:block;font-size:11.5px;color:var(--text-soft);margin-top:3px;white-space:nowrap}
+table.pt-main tbody tr{cursor:pointer;transition:background .4s,color .4s}
+.pnew[data-sel=S] .pt-main tr[data-s=S],.pnew[data-sel=M] .pt-main tr[data-s=M],.pnew[data-sel=L] .pt-main tr[data-s=L],.pnew[data-sel=LL] .pt-main tr[data-s=LL]{background:var(--ink);color:var(--on-dark)}
+.pnew[data-sel=S] .pt-main tr[data-s=S] :is(span,small),.pnew[data-sel=M] .pt-main tr[data-s=M] :is(span,small),.pnew[data-sel=L] .pt-main tr[data-s=L] :is(span,small),.pnew[data-sel=LL] .pt-main tr[data-s=LL] :is(span,small){color:var(--on-dark-soft)}
+.plimit{margin:20px 0 0;padding:14px 18px;border:1px solid var(--hair-dark);border-left:2px solid var(--ink);font-size:13.5px;line-height:1.8;letter-spacing:.04em}
+.plimit b{font-weight:600}
+.pref{margin-top:clamp(56px,7vw,88px);padding-top:clamp(36px,4.5vw,52px);border-top:1px solid var(--hair-dark)}
+.pref-h{margin:6px 0 12px;font-family:var(--serif-jp);font-weight:500;font-size:clamp(21px,2.3vw,28px);letter-spacing:.1em}
+.pref-lead{margin:0;max-width:40em;font-size:14px;line-height:1.9;color:var(--text-soft)}
+.pref-lead b{color:var(--text);font-weight:600}
+.pref .pkinds{margin-top:26px}
+.pref .pnew-cap{display:none}
+.pnotes-s{margin:18px 0 0;font-size:12.5px;line-height:1.8;color:var(--text-soft)}
+table.pt-new tbody tr:last-child th,table.pt-new tbody tr:first-child th{font-weight:500}
+@media (max-width:760px){
+  .pc4{grid-template-columns:1fr}
+  .pc4 div,.pc4 div+div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 0}
+  .pc4 small{display:none}
+  .pc4 h4{grid-column:1;grid-row:1/3;margin:0;font-size:15px;letter-spacing:.06em}
+  .pc4 h4 span{display:block;margin:3px 0 0;font-size:11px}
+  .pc4 .yen{grid-column:2;grid-row:1;font-size:30px;text-align:right;margin:0}
+  .pc4 .pex{grid-column:2;grid-row:2;text-align:right;margin:0;font-size:11.5px}
+  table.pt-main th,table.pt-main td{padding:12px 3px}
+  table.pt-main th:first-child{padding-left:2px}
+  table.pt-main thead th:first-child{width:17%}
+  table.pt-main thead th b{font-size:10.5px;letter-spacing:-.05em;white-space:nowrap}
+  table.pt-main thead th span{font-size:9px;letter-spacing:-.04em;white-space:nowrap}
+  table.pt-main tbody th b{font-size:20px}
+  table.pt-main tbody th span{font-size:8.5px;letter-spacing:-.02em;white-space:normal}
+  table.pt-main td b{font-size:14.5px}
+  table.pt-main td small{font-size:9.5px;letter-spacing:-.01em}
+  .plimit{font-size:12.5px;padding:12px 14px}
+  .pref .pkinds button b{font-size:13px;letter-spacing:0}
+  .pref .pkinds button span{font-size:8.5px;letter-spacing:.02em}
+}
+/* 12/2 種類の向き（当店オリジナルPPF＝国産車など／高品質PPF＝フェラーリなどの高級車） */
+.pfor{display:block;font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--text-soft);margin-top:4px;font-family:var(--sans,inherit)}
+.pc4 h4 .pfor{font-size:11px;letter-spacing:.06em}
+table.pt-main thead th .pfor{font-size:10.5px;letter-spacing:.02em;margin-top:2px}
+.pk-cap .pk-for{display:inline;margin:0}
+@media (max-width:760px){
+  table.pt-main thead th .pfor{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap}
+  .pc4 h4 .pfor{font-size:10.5px}
+}
+@media (min-width:761px){.pc4 div,.pc4 div+div{display:flex;flex-direction:column}.pc4 .yen{margin-top:auto;padding-top:14px}}
+@media (min-width:761px){table.pt-main br.sp-br{display:none}table.pt-main thead th b{white-space:nowrap}}
+/* フロントセットの「〜」（12/2 訂正表） */
+.til{font-size:.6em;margin-left:.08em;letter-spacing:0}
+.pc4 .yen .til{font-size:.42em;margin-right:4px}
+@media (max-width:760px){table.pt-main td b{font-size:14px;letter-spacing:-.01em}table.pt-main th,table.pt-main td{padding-left:2px;padding-right:2px}}

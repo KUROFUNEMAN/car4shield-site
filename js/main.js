@@ -376,7 +376,7 @@
     LL: { dim: '14.0〜17.7㎥', f: 385000, b: 1155000, w: 990000, s: 1 },
     XL: { dim: '17.7㎥以上', f: 440000, b: 1342000, w: 1265000, s: 1.08 }
   };
-  var sizeBtns = d.querySelectorAll('.sizes button');
+  var sizeBtns = d.querySelectorAll('.sizes:not(.psz) button');
   if (sizeBtns.length) {
     var outs = { f: d.getElementById('pf'), b: d.getElementById('pb'), w: d.getElementById('pw') }, sil = d.querySelector('.silhouette svg'), cur = { f: P.M.f, b: P.M.b, w: P.M.w }, anim = 0;
     var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
@@ -396,6 +396,34 @@
     }
     sizeBtns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.size); }); });
     show('M');
+  }
+
+  /* ④b 料金（2026-12 新しい価格表・12/2 新構成）：メイン4種 × サイズ（行に色）＋部分施工の参考価格（種類のタブ）。表は全部 HTML にある（JS が無くても見える） */
+  var pn = d.querySelector('[data-pnew]'), pdat = d.getElementById('price-data');
+  if (pn && pdat) {
+    var PDt = JSON.parse(pdat.textContent), tabs = pn.querySelectorAll('[role=tab]'), panes = pn.querySelectorAll('.pk'), szb = pn.querySelectorAll('.psz button'), sil2 = pn.querySelector('.silhouette svg');
+    var SC = { S: .8, M: .88, L: .95, LL: 1.03 }, st2 = { k: 0, s: pn.dataset.sel || 'M' };
+    /* 表の数＝税別・万円。大きく出すのは税込（×1.1・円で切り捨て） */
+    var inYen = function (v) { var e = Math.round(v * 10000); return PDt.ex ? Math.floor(e * 11 / 10) : e; };
+    pn.classList.add('js');
+    function paint() {
+      var si = PDt.sizes.indexOf(st2.s);
+      tabs.forEach(function (b, i) { b.setAttribute('aria-selected', i === st2.k ? 'true' : 'false'); b.tabIndex = i === st2.k ? 0 : -1; });
+      panes.forEach(function (p, i) { p.hidden = i !== st2.k; });
+      szb.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.size === st2.s ? 'true' : 'false'); });
+      pn.dataset.sel = st2.s;
+      d.getElementById('pdim').textContent = st2.s + '　' + PDt.dims[st2.s];
+      if (sil2) sil2.style.transform = 'scale(' + SC[st2.s] + ')';
+      pn.querySelectorAll('[data-cp]').forEach(function (e) { var m = PDt.main[+e.dataset.cp]; e.textContent = inYen(PDt.table[m[0]][m[1]][si]).toLocaleString('ja-JP'); });
+      pn.querySelectorAll('[data-cx]').forEach(function (e) { var m = PDt.main[+e.dataset.cx]; e.textContent = String(PDt.table[m[0]][m[1]][si]); });
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { st2.k = i; paint(); });
+      b.addEventListener('keydown', function (e) { var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (n) { st2.k = (st2.k + n + tabs.length) % tabs.length; paint(); tabs[st2.k].focus(); } });
+    });
+    szb.forEach(function (b) { b.addEventListener('click', function () { st2.s = b.dataset.size; paint(); }); });
+    pn.querySelectorAll('.pt-main tbody tr').forEach(function (r) { r.addEventListener('click', function () { st2.s = r.dataset.s; paint(); }); });
+    paint();
   }
 
   /* ⑤ light panels */
@@ -538,6 +566,15 @@
     function calc() {
       var v = {}; ins.forEach(function (i) { v[i.dataset.d] = parseFloat(i.value); });
       if (!(v.l > 0 && v.w > 0 && v.h > 0)) { out.innerHTML = first; return; }
+      if (box.dataset.pz) {
+        /* ㎥ を小数第2位に四捨五入（cm³÷10000 を整数に丸める＝浮動小数の誤差なし）→ 各サイズの上限「以下」で判定（西村様 12/2：S〜11.49・M〜14.3・L〜15.9・LL〜17.9） */
+        var Z = JSON.parse(box.dataset.pz), c2 = Math.round(v.l * v.w * v.h / 10000), m = c2 / 100, zi = -1;
+        for (var q = 0; q < Z.sizes.length; q++) { if (c2 <= Math.round(Z.sizes[q][1] * 100)) { zi = q; break; } }
+        if (zi < 0) { out.innerHTML = '（' + m.toFixed(2) + '㎥）── ' + (Z.consultMsg || (Z.consult + '㎥ 以上の大きさの車は、別途ご相談ください。')); return; }
+        out.innerHTML = 'サイズ<b>' + Z.sizes[zi][0] + '</b>（' + m.toFixed(2) + '㎥）── ' + Z.cols.map(function (c) { var t = c[4] || ''; return c[0] + ' ¥' + c[2][zi].toLocaleString('ja-JP') + t + (Z.ex ? '（税別 ' + c[3][zi] + '万円' + t + '）' : ''); }).join(' ／ ') + '（税込・目安）';
+        var sz2 = d.querySelector('.psz button[data-size="' + Z.sizes[zi][0] + '"]'); if (sz2 && sz2.getAttribute('aria-pressed') !== 'true') sz2.click();
+        return;
+      }
       var m3 = (v.l / 100) * (v.w / 100) * (v.h / 100), z = PZ[0];
       for (var k = 0; k < PZ.length; k++) { z = PZ[k]; if (k === 0 ? m3 < PZ[0][1] : m3 <= PZ[k][1]) break; }
       out.innerHTML = 'サイズ<b>' + z[0] + '</b>（' + m3.toFixed(1) + '㎥）── PPF フロントフルセット ' + yen(z[2]) + '〜 ／ PPF ボディフルセット ' + yen(z[3]) + '〜 ／ フルラッピング ' + yen(z[4]) + '〜（目安）';
